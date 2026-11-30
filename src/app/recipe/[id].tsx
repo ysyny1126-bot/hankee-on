@@ -27,8 +27,8 @@ export default function RecipeDetail() {
   const all = useAllRecipes();
   const fav = s.favorites.includes(id);
   const recipe = findRecipe(s, id);
-  // 함께 먹는 사람 수를 기본 인분으로 (1~3)
-  const [scale, setScale] = useState(Math.min(3, Math.max(1, s.preferences.householdSize || 1)));
+  // 함께 먹는 사람 수를 기본 인분으로 (1·2·4, 3명 이상이면 4인분)
+  const [scale, setScale] = useState(defaultServings(s.preferences.householdSize));
   // 홈에서 '이걸로 할래요'를 누르고 왔으면 '재료 꺼내기' 단계부터
   const [prep, setPrep] = useState(prepParam === '1');
   const [taken, setTaken] = useState<Set<string>>(new Set());
@@ -141,7 +141,7 @@ export default function RecipeDetail() {
       {/* 인분 */}
       <Row style={{ justifyContent: 'space-between' }}>
         <T v="h3">{prep ? '재료 꺼내기' : '재료'}</T>
-        <Row gap={4}>{[1, 2, 3].map((n) => <Chip key={n} label={`${n}인분`} selected={scale === n} onPress={() => { setScale(n); setTaken(new Set()); }} />)}</Row>
+        <Row gap={4}>{SERVING_OPTIONS.map((n) => <Chip key={n} label={`${n}인분`} selected={scale === n} onPress={() => { setScale(n); setTaken(new Set()); }} />)}</Row>
       </Row>
 
       {prep ? (
@@ -422,4 +422,11 @@ function NextMeals({ list }: { list: { recipe: Recipe; shared: string[] }[] }) {
       ))}
     </View>
   );
+}
+
+/** 인분 버튼: 1인·2인 가구, 그리고 3인 이상 가구는 4인분으로 본다. */
+const SERVING_OPTIONS = [1, 2, 4] as const;
+function defaultServings(household?: number): number {
+  const h = Math.max(1, household || 1);
+  return h >= 3 ? 4 : h;
 }
