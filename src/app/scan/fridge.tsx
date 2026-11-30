@@ -154,7 +154,7 @@ export default function ScanFridge() {
         )}
         <Row gap={space.sm}>
           {/* 사진 인식을 못 쓸 때는 촬영이 주된 행동이 아니므로 보조 버튼으로 */}
-          <Button title={photo ? '한 칸 더 찍기' : aiOn ? '촬영' : '사진 찍어 두기'} icon="📷" kind={aiOn ? 'primary' : 'secondary'} style={{ flex: 1 }} onPress={() => run('camera')} loading={loading} />
+          <Button title={photo ? '한 칸 더 찍기' : aiOn ? '촬영' : '사진 찍어 두기'} icon="📷" kind={aiOn && !list.length ? 'primary' : 'secondary'} style={{ flex: 1 }} onPress={() => run('camera')} loading={loading} />
           <Button title="앨범" icon="🖼️" kind="secondary" style={{ flex: 1 }} onPress={() => run('library')} disabled={loading} />
         </Row>
         {loading && <T v="small" c={color.textSub} style={{ textAlign: 'center' }}>사진 속 재료를 찾고 있어요… (보통 수 초~수십 초)</T>}

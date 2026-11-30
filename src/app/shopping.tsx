@@ -85,7 +85,7 @@ export default function Shopping() {
       <Intro>살 것을 적어 두고, 산 뒤에는 체크해서 냉장고에 한 번에 넣어요.</Intro>
       <Row>
         <View style={{ flex: 1 }}><Field placeholder="살 것 추가 (예: 우유)" value={name} onChangeText={setName} onSubmitEditing={add} returnKeyType="done" /></View>
-        <Button title="추가" small onPress={add} />
+        <Button title="추가" kind="secondary" small onPress={add} />
       </Row>
 
       {todo.length === 0 && done.length === 0 && <Empty emoji="🛒" title="장보기 목록이 비어 있어요" body="레시피나 식단에서 부족한 재료를 한 번에 담을 수 있어요." />}

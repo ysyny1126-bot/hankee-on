@@ -156,10 +156,12 @@ export function KitchenHero({
         </View>
         </View>
 
-        {/* 주요 행동: 냉장고 그림을 누른 것과 같은 동작 */}
-        <Pressable onPress={openFridge} accessibilityRole="button" style={({ pressed }) => [styles.openBtn, pressed && styles.pressed]}>
-          <T v="bodyBold" c={color.brandDark}>{empty ? '냉장고 채우기' : '냉장고 열기'}</T>
-        </Pressable>
+        {/* 냉장고 열기: 냉장고 그림을 누른 것과 같은 동작. 냉장고가 비었을 땐 아래 '냉장고 재료 넣기'와 같은 일이라 숨긴다(버튼 중복 방지) */}
+        {!empty && (
+          <Pressable onPress={openFridge} accessibilityRole="button" style={({ pressed }) => [styles.openBtn, pressed && styles.pressed]}>
+            <T v="bodyBold" c={color.brandDark}>냉장고 열기</T>
+          </Pressable>
+        )}
       </View>
 
       {/* 3. 이번 주 집밥 진행 */}

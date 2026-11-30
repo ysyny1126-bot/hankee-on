@@ -190,7 +190,7 @@ export default function MealRecordEdit() {
       <Card>
         {imageUri ? <Image source={{ uri: imageUri }} style={{ width: '100%', aspectRatio: 4 / 3, borderRadius: radius.md }} contentFit="cover" /> : null}
         <Row gap={space.sm}>
-          <Button title={imageUri ? '다시 찍기' : '사진 찍기'} icon="📸" style={{ flex: 1 }} onPress={() => photoFlow('camera')} loading={loading} />
+          <Button title={imageUri ? '다시 찍기' : '사진 찍기'} icon="📸" kind="secondary" style={{ flex: 1 }} onPress={() => photoFlow('camera')} loading={loading} />
           <Button title="앨범" icon="🖼️" kind="secondary" style={{ flex: 1 }} onPress={() => photoFlow('library')} disabled={loading} />
         </Row>
         <T v="tiny" c={color.textMuted}>
@@ -202,7 +202,7 @@ export default function MealRecordEdit() {
       <T v="h3">먹은 음식</T>
       <Row>
         <View style={{ flex: 1 }}><Field placeholder="음식 이름 (예: 김치찌개)" value={newName} onChangeText={setNewName} onSubmitEditing={() => addItem(newName)} returnKeyType="done" /></View>
-        <Button title="추가" small onPress={() => addItem(newName)} />
+        <Button title="추가" kind="secondary" small onPress={() => addItem(newName)} />
       </Row>
       {frequent.length > 0 && (
         <Row wrap>

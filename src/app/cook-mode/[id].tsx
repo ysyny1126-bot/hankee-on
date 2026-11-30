@@ -126,7 +126,7 @@ export default function CookMode() {
                 <T v="tiny" c={color.textMuted}>이 단계 타이머 · 다음 단계로 넘어가도 계속 돌아요</T>
                 <Text style={tx({ fontSize: 30, fontWeight: '800', color: t?.done ? color.fresh : color.text })} accessibilityLiveRegion="polite">{t ? (t.done ? '끝!' : fmt(tm.left(t))) : fmt(min * 60)}</Text>
               </View>
-              {t && !t.done ? <Button title="취소" kind="ghost" small onPress={() => tm.cancel(t.id)} /> : <Button title={t?.done ? '다시' : `${min}분 시작`} small onPress={() => tm.start(i, min)} />}
+              {t && !t.done ? <Button title="취소" kind="ghost" small onPress={() => tm.cancel(t.id)} /> : <Button title={t?.done ? '다시' : `${min}분 시작`} kind="secondary" small onPress={() => tm.start(i, min)} />}
             </Row>
           );
         })()}
