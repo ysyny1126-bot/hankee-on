@@ -39,6 +39,10 @@ export function Welcome({ onStart, onDemo }: { characterId?: string; onStart: ()
             source={HERO}
             style={{ width: heroW, aspectRatio: HERO_RATIO, alignSelf: 'center' }}
             contentFit="contain"
+            // 첫 화면의 주인공 그림: 웹에서 미루지 않고 바로 불러온다(expo-image 웹 기본값이 lazy라 2초 넘게 늦게 요청됐음)
+            priority="high"
+            loading="eager"
+            transition={0}
             accessible
             accessibilityRole="image"
             accessibilityLabel="오잘먹, 오늘 하루도 잘 먹자! 캐릭터가 밥상에서 밥 한 공기와 열린 냉장고 옆에서 인사해요. 오늘도 한 끼, 같이 챙겨요. 바쁜 날에도 내 생활에 맞게 한 끼부터 시작해요."
