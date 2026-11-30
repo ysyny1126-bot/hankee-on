@@ -14,6 +14,7 @@ const ACTIONS_H = 54 + 52 + 20 + space.sm * 2 + space.lg * 2;
 
 /**
  * 앱 첫 화면(웰컴) — 사용자가 고른 웰컴 그림을 그대로 쓴다(로고 '오잘먹'·슬로건·캐릭터와 밥상·냉장고·환영 문구).
+ * 그림 왼쪽 위의 초록 얼룩은 원래 화면 모서리에 걸친 장식이라, 그림에서 지우고 화면 모서리에 코드로 다시 그린다.
  * 그림 아래의 로그인 버튼 부분은 잘라 냈다: 로그인·회원가입 기능이 아직 없어서(기록은 이 휴대폰에만)
  * 그림 속 버튼은 눌러도 동작하지 않기 때문. 대신 실제로 연결된 버튼만 코드로 그린다.
  * - 시작하기 → 질문 단계 · 예시 데이터로 먼저 둘러보기 → 홈
@@ -28,7 +29,9 @@ export function Welcome({ onStart, onDemo }: { characterId?: string; onStart: ()
   const heroW = Math.max(240, Math.min(colW, 460, fitH * HERO_RATIO));
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: BG }} edges={['top', 'bottom']}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: BG, overflow: 'hidden' }} edges={['top', 'bottom']}>
+      {/* 화면 모서리 장식(그림 속 얼룩은 지우고 여기서 그린다 — 화면 밖으로 이어져 잘린 느낌이 없게) */}
+      <View pointerEvents="none" style={[styles.blob, styles.blobBottomRight]} />
       <ScrollView contentContainerStyle={styles.scroll} bounces={false} showsVerticalScrollIndicator={false}>
         <View style={styles.col}>
           <Image
@@ -52,11 +55,16 @@ export function Welcome({ onStart, onDemo }: { characterId?: string; onStart: ()
           </View>
         </View>
       </ScrollView>
+      {/* 왼쪽 위 얼룩은 그림보다 앞에(작은 화면에서 그림 바탕이 얼룩을 덮지 않게). 그림의 왼쪽 위는 빈 바탕이라 가리는 내용이 없다 */}
+      <View pointerEvents="none" style={[styles.blob, styles.blobTopLeft]} />
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  blob: { position: 'absolute', borderRadius: 999 },
+  blobTopLeft: { top: -70, left: -80, width: 220, height: 170, backgroundColor: '#DCE3C1', transform: [{ rotate: '-18deg' }] },
+  blobBottomRight: { bottom: -80, right: -70, width: 210, height: 160, backgroundColor: '#F7DCC3', transform: [{ rotate: '-14deg' }] },
   scroll: { flexGrow: 1 },
   col: { flex: 1, width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center', justifyContent: 'center', gap: space.md, paddingBottom: space.lg },
   actions: { gap: space.sm, paddingHorizontal: 24 },
