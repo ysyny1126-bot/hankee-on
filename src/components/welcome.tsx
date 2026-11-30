@@ -6,7 +6,8 @@ import { T } from '@/components/ui';
 import { color, MAX_WIDTH, space } from '@/constants/tokens';
 
 /** 웰컴 그림(로고·슬로건·캐릭터 장면·환영 문구까지, 941×1050)과 같은 바탕색 — 그림 경계가 보이지 않게 */
-const HERO = require('../../assets/images/welcome-hero.png');
+// JPG(약 0.25MB): 바탕이 투명하지 않아 PNG(약 1MB)보다 4배 가볍고 첫 화면에 빨리 뜬다
+const HERO = require('../../assets/images/welcome-hero.jpg');
 const HERO_RATIO = 941 / 1050;
 const BG = '#FEF6EE';
 /** 버튼 두 개 + 안내 문구 높이(대략) */
