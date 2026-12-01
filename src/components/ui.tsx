@@ -158,7 +158,7 @@ export function Badge({ label, tone = 'muted', center }: { label: string; tone?:
 
 /** 추정값 표시(기획 원칙: 영양정보의 정확도와 추정 여부를 항상 표시) */
 export function EstimateBadge({ source }: { source: 'ai_estimated' | 'reference_estimated' | 'user' | 'verified' | null | undefined }) {
-  if (source === 'verified') return <Badge label="검증된 데이터" tone="fresh" />;
+  if (source === 'verified') return <Badge label="식약처 DB 기준" tone="fresh" />;
   if (source === 'user') return <Badge label="직접 입력" tone="info" />;
   if (source === 'ai_estimated') return <Badge label="AI 추정" tone="warn" />;
   if (source === 'reference_estimated') return <Badge label="참고값(추정)" tone="warn" />;

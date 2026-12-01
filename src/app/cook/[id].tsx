@@ -12,6 +12,7 @@ import { nextUse } from '@/logic/bridge';
 import type { CookRating, MealType } from '@/data/types';
 import { addDays, guessMealType, newId, nowTime, toDateKey } from '@/logic/dates';
 import { matchRecipe, planDeduction, round } from '@/logic/inventory';
+import { mealNutritionSource } from '@/logic/nutrition-source';
 
 const RATINGS: { key: CookRating; emoji: string; label: string }[] = [
   { key: 'good', emoji: '😋', label: '맛있어요' },
@@ -78,7 +79,7 @@ export default function CookComplete() {
             unit: '인분',
             nutrition: recipe.nutrition ?? null,
             dataConfidence: recipe.nutrition ? 'medium' : 'none',
-            nutritionSource: recipe.nutrition ? (recipe.origin === 'builtin' ? 'reference_estimated' : 'ai_estimated') : null,
+            nutritionSource: mealNutritionSource(recipe),
             vegetableServings: ref?.vegetableServings,
             ingredients: recipe.ingredients.filter((i) => !i.optional || rec.usedIngredients.some((u) => u.name === i.name)).map((i) => i.name),
           },

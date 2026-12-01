@@ -25,6 +25,7 @@ import { round } from '@/logic/inventory';
 import { setUserUnits } from '@/logic/units';
 import { BUDGET_BANDS, LIFESTYLES } from '@/constants/profile';
 import { color } from '@/constants/tokens';
+import { mealNutritionSource } from '@/logic/nutrition-source';
 
 /**
  * 오잘먹 저장소.
@@ -513,7 +514,7 @@ export const actions = {
           unit: '인분',
           nutrition: recipe?.nutrition ?? null,
           dataConfidence: recipe?.nutrition ? 'medium' : 'none',
-          nutritionSource: recipe?.nutrition ? (recipe.origin === 'builtin' ? 'reference_estimated' : 'ai_estimated') : null,
+          nutritionSource: mealNutritionSource(recipe),
           ingredients: recipe?.ingredients.filter((i) => !i.optional).map((i) => i.name),
         },
       ],

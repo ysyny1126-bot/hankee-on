@@ -7,6 +7,7 @@ import { actions, findRecipe, useAppState } from '@/data/store';
 import type { AppState, MealPlanEntry, MealType } from '@/data/types';
 import { MEAL_LABEL } from '@/logic/analysis';
 import { addDays, formatKoreanDate, newId, toDateKey } from '@/logic/dates';
+import { mealNutritionSource } from '@/logic/nutrition-source';
 
 /** 끼니 시간이 지났다고 볼 시각(이후에도 기록이 없으면 '못 먹은 끼니'로 묻는다) */
 const SLOT_END: Record<MealType, number> = { breakfast: 11, lunch: 16, dinner: 23, snack: 24 };
@@ -59,7 +60,7 @@ export function PlanCatchUp({ max = 3, wrapStyle }: { max?: number; wrapStyle?: 
         unit: '인분',
         nutrition: r.nutrition ?? null,
         dataConfidence: r.nutrition ? 'medium' : 'none',
-        nutritionSource: r.nutrition ? (r.origin === 'builtin' ? 'reference_estimated' : 'ai_estimated') : null,
+        nutritionSource: mealNutritionSource(r),
         ingredients: r.ingredients.filter((i) => !i.optional).map((i) => i.name),
       }],
     });
