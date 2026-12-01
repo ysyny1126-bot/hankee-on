@@ -8,7 +8,7 @@ import { youtubeSearchUrl } from '@/ai/gemini';
 import { notify } from '@/components/dialog';
 import { Badge, Button, Chip, Empty, Field, Row, Screen, T } from '@/components/ui';
 import { FoodPic, ItemPic } from '@/components/pics';
-import { scaleStepParts } from '@/components/step-card';
+import { multiServingNote, scaleStepParts } from '@/components/step-card';
 import { clay, color, radius, space } from '@/constants/tokens';
 import { actions, findRecipe, useAllRecipes, useAppState } from '@/data/store';
 import { handyMeasure } from '@/logic/units';
@@ -96,7 +96,7 @@ export default function RecipeDetail() {
           <Badge label={recipe.difficulty} />
           {recipe.nutrition ? (
             <Badge
-              label={`${recipe.nutritionSource?.kind === 'mfds' ? '' : '약 '}${Math.round(recipe.nutrition.calories * scale)}kcal · 단백질 ${Math.round(recipe.nutrition.protein * scale)}g${recipe.nutritionSource?.kind === 'mfds' ? '' : ' (추정)'}`}
+              label={kcalLabel(recipe, scale)}
             />
           ) : null}
           {recipe.origin !== 'builtin' && <Badge label="AI 추정 레시피" tone="info" />}
@@ -143,6 +143,11 @@ export default function RecipeDetail() {
         <T v="h3">{prep ? '재료 꺼내기' : '재료'}</T>
         <Row gap={4}>{SERVING_OPTIONS.map((n) => <Chip key={n} label={`${n}인분`} selected={scale === n} onPress={() => { setScale(n); setTaken(new Set()); }} />)}</Row>
       </Row>
+      {multiServingNote(scale) ? (
+        <View style={{ backgroundColor: color.infoSoft, borderRadius: radius.md, padding: space.md }}>
+          <T v="small">ℹ️ {multiServingNote(scale)}</T>
+        </View>
+      ) : null}
 
       {prep ? (
         <>
@@ -430,3 +435,14 @@ function defaultServings(household?: number): number {
   const h = Math.max(1, household || 1);
   return h >= 3 ? 4 : h;
 }
+
+/** 열량 배지: 1인분이면 그대로, 여러 인분이면 합계와 1인분 값을 함께(합계를 1인분으로 오해하지 않게). */
+function kcalLabel(recipe: Recipe, scale: number): string {
+  const n = recipe.nutrition!;
+  const exact = recipe.nutritionSource?.kind === 'mfds';
+  const pre = exact ? '' : '약 ';
+  const est = exact ? '' : ' (추정)';
+  if (scale <= 1) return `${pre}${Math.round(n.calories)}kcal · 단백질 ${Math.round(n.protein)}g${est}`;
+  return `${scale}인분 합계 ${pre}${Math.round(n.calories * scale)}kcal · 1인분 ${Math.round(n.calories)}kcal${est}`;
+}
+

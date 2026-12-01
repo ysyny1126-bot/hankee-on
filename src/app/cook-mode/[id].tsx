@@ -4,7 +4,7 @@ import { Platform, Pressable, Text, Vibration, View } from 'react-native';
 
 import { notify } from '@/components/dialog';
 
-import { scaleStepText, StepCard } from '@/components/step-card';
+import { multiServingNote, scaleStepText, StepCard } from '@/components/step-card';
 import { Button, Empty, Row, Screen, T, tx } from '@/components/ui';
 import { clay, color, MAX_WIDTH, radius, space } from '@/constants/tokens';
 import { findRecipe, useAppState } from '@/data/store';
@@ -101,6 +101,13 @@ export default function CookMode() {
         <View style={{ flex: 1, marginVertical: space.md }}>
           <StepCard recipe={recipe} index={i} scale={Number(scale) || 1} characterId={s.preferences.characterId} onPress={last ? undefined : () => setI(i + 1)} onNext={last ? undefined : () => setI(i + 1)} onPrev={i === 0 ? undefined : () => setI(i - 1)} />
         </View>
+
+        {/* 여러 인분이면 첫 단계에서 양념·익는 시간 안내(단순 배수의 한계를 숨기지 않기) */}
+        {i === 0 && multiServingNote(Number(scale) || 1) ? (
+          <View style={{ backgroundColor: color.infoSoft, borderRadius: radius.md, padding: space.md, marginBottom: space.sm }}>
+            <T v="small">ℹ️ {multiServingNote(Number(scale) || 1)}</T>
+          </View>
+        ) : null}
 
         {/* 첫 단계엔 '미리 할 일', 마지막 단계엔 익힘·안전 확인 */}
         {i === 0 && recipe.prep ? (

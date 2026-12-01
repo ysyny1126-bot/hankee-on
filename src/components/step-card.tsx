@@ -412,3 +412,13 @@ const styles = StyleSheet.create({
   plate: { marginTop: 'auto', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm, paddingHorizontal: space.lg, paddingBottom: space.md, paddingTop: 4 },
   namePill: { maxWidth: '70%', paddingHorizontal: 12, paddingVertical: 5, borderRadius: 999, backgroundColor: color.surfaceAlt },
 });
+
+/**
+ * 여러 인분 안내. 인분 계산은 1인분 양을 그대로 곱한 값이라 양념·시간은 실제와 다를 수 있다.
+ * 근거 없는 비율(예: 양념 3/4)은 쓰지 않고, 할 일만 알려 준다.
+ */
+export function multiServingNote(scale: number): string | null {
+  if (!(scale > 1)) return null;
+  return `${scale}인분은 1인분 양을 그대로 ${scale}배 한 값이에요. 소금·간장 같은 양념은 조금 덜 넣고 맛보며 더하세요. 양이 많으면 익는 시간이 더 걸릴 수 있으니, 팬이 작으면 나눠 익히고 다 익었는지 확인하세요.`;
+}
+
