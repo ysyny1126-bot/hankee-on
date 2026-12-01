@@ -41,6 +41,8 @@ export default function MealRecordEdit() {
   const [source, setSource] = useState<MealSourceType>(existing?.sourceType ?? sourceParam ?? 'home');
   const [imageUri, setImageUri] = useState<string | null>(existing?.imageUri ?? null);
   const [items, setItems] = useState<MealItem[]>(existing?.items ?? []);
+  /** 이름을 실제로 고친 항목만 영양값을 다시 찾는다(눌렀다 나오기만 하면 식약처 값을 지키기) */
+  const [renamed, setRenamed] = useState<Record<string, boolean>>({});
   const [memo, setMemo] = useState(existing?.description ?? '');
   const [cost, setCost] = useState(existing?.cost ? String(existing.cost) : '');
   const [newName, setNewName] = useState('');
@@ -214,7 +216,7 @@ export default function MealRecordEdit() {
       {items.map((it) => (
         <Card key={it.id}>
           <Row style={{ justifyContent: 'space-between' }}>
-            <View style={{ flex: 1 }}><Field value={it.foodName} onChangeText={(t) => patch(it.id, { foodName: t })} onBlur={() => it.nutritionSource !== 'ai_estimated' && patch(it.id, itemFromName(it.foodName, it))} /></View>
+            <View style={{ flex: 1 }}><Field value={it.foodName} onChangeText={(t) => { patch(it.id, { foodName: t }); setRenamed((r) => ({ ...r, [it.id]: true })); }} onBlur={() => { if (!renamed[it.id] || it.nutritionSource === 'ai_estimated') return; setRenamed((r) => ({ ...r, [it.id]: false })); patch(it.id, itemFromName(it.foodName, it)); }} /></View>
             <Pressable onPress={() => setItems((l) => l.filter((x) => x.id !== it.id))}><T c={color.danger} v="small" style={{ fontWeight: '700' }}>삭제</T></Pressable>
           </Row>
           <Row style={{ justifyContent: 'space-between' }}>
@@ -228,6 +230,9 @@ export default function MealRecordEdit() {
           ) : (
             <T v="small" c={color.textMuted}>참고 영양값을 찾지 못했어요. 식사 횟수·다양성 분석에는 반영돼요.</T>
           )}
+          {it.nutrition && it.nutritionSource === 'verified' ? (
+            <T v="tiny" c={color.textMuted}>식약처 DB의 1인분 무게(식품중량) 기준이라, 실제로 먹은 양과 다를 수 있어요.</T>
+          ) : null}
           {it.dataConfidence === 'low' && <Badge label="정확도 낮음 · 분석 시 참고만" tone="warn" />}
         </Card>
       ))}

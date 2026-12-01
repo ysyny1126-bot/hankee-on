@@ -368,7 +368,7 @@ function SourceCard({ recipe, scale }: { recipe: Recipe; scale: number }) {
       : `레시피: AI가 만든 추정 레시피 · 자동 점검 ${issues.length ? `확인 필요 ${issues.length}가지` : '통과'}`,
     recipe.nutrition
       ? recipe.nutritionSource?.kind === 'mfds'
-        ? `영양: 식약처 식품영양성분 DB '${recipe.nutritionSource.dbName.replace(/_/g, ' ')}' 1인분 ${recipe.nutritionSource.servingGram}g 기준 · 나트륨 ${Math.round(recipe.nutrition.sodium * scale)}mg`
+        ? `영양: 식약처 식품영양성분 DB '${recipe.nutritionSource.dbName.replace(/_/g, ' ')}' 1인분 ${recipe.nutritionSource.servingGram}g 기준 · 나트륨 ${Math.round(recipe.nutrition.sodium * scale)}mg · 이 레시피로 만든 양과는 다를 수 있어요`
         : '영양: 비슷한 음식으로 낸 추정값'
       : '영양: 근거 자료가 없어 표시하지 않아요',
     '보관·안전: 식약처 조리 음식 보관 기준(2시간 안에 냉장, 속까지 75℃)',
@@ -439,9 +439,11 @@ function defaultServings(household?: number): number {
 /** 열량 배지: 1인분이면 그대로, 여러 인분이면 합계와 1인분 값을 함께(합계를 1인분으로 오해하지 않게). */
 function kcalLabel(recipe: Recipe, scale: number): string {
   const n = recipe.nutrition!;
-  const exact = recipe.nutritionSource?.kind === 'mfds';
+  const src = recipe.nutritionSource;
+  const exact = src?.kind === 'mfds';
   const pre = exact ? '' : '약 ';
-  const est = exact ? '' : ' (추정)';
+  // 식약처 값은 그 음식의 표준 1인분 무게 기준이라 무게를 함께 밝힌다(레시피 실제 양과 다를 수 있음)
+  const est = src?.kind === 'mfds' ? ` (식약처 ${src.servingGram}g 기준)` : ' (추정)';
   if (scale <= 1) return `${pre}${Math.round(n.calories)}kcal · 단백질 ${Math.round(n.protein)}g${est}`;
   return `${scale}인분 합계 ${pre}${Math.round(n.calories * scale)}kcal · 1인분 ${Math.round(n.calories)}kcal${est}`;
 }
