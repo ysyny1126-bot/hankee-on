@@ -158,7 +158,7 @@ export interface AIRecipe {
 
 export async function recipeFromFoodPhoto(image: ImageInput, ctx: RecipeCtx): Promise<AIRecipe> {
   return generateJSON(
-    `사용자가 먹고 싶은 음식 사진이다. 음식을 알아보고 1인분 집밥 레시피를 만들어라.
+    `사용자가 먹고 싶은 음식 사진이다. 음식을 알아보고 1인분 집밥 레시피를 만들어라. servings는 반드시 1이고, 모든 재료 분량과 단계 속 양도 1인분 기준이다.
 - 사용자 요리 실력: ${ctx.skill}, 선호 조리 시간: ${ctx.maxMinutes}분 이내.
 ${restrictionRules(ctx)}
 - ingredients의 분량은 사진으로 추정한 값이다. 재료 이름은 일반적인 한국어 식재료명(예: 돼지고기, 대파, 계란).
@@ -174,7 +174,7 @@ ${COMMON_RULES}
 /** 음식 이름 → 레시피(요리 검색에서 기본 레시피에 없을 때) */
 export async function recipeFromName(name: string, ctx: RecipeCtx): Promise<AIRecipe> {
   return generateJSON(
-    `"${name}"의 1인분 집밥 레시피를 만들어라.
+    `"${name}"의 1인분 집밥 레시피를 만들어라. servings는 반드시 1이고, 모든 재료 분량과 단계 속 양도 1인분 기준이다.
 - 사용자 요리 실력: ${ctx.skill}, 선호 조리 시간: ${ctx.maxMinutes}분 이내.
 ${restrictionRules(ctx)}
 - 이 음식이 실제로 존재하지 않거나 음식이 아니면 name을 빈 문자열로.

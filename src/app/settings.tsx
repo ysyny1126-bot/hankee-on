@@ -381,11 +381,12 @@ const styles = StyleSheet.create({
 function Toggle({ label, value, onChange, sub }: { label: string; value: boolean; onChange: (v: boolean) => void; sub?: string }) {
   return (
     <Row style={{ justifyContent: 'space-between' }}>
-      <View style={{ flex: 1 }}>
+      {/* 글자 부분을 눌러도 켜고 끌 수 있게(스위치만 누르기엔 작아서) */}
+      <Pressable onPress={() => onChange(!value)} accessible={false} style={{ flex: 1 }}>
         <T>{label}</T>
         {sub ? <T v="tiny" c={color.textMuted}>{sub}</T> : null}
-      </View>
-      <OnOff value={value} onValueChange={onChange} />
+      </Pressable>
+      <OnOff value={value} onValueChange={onChange} accessibilityLabel={label} />
     </Row>
   );
 }
